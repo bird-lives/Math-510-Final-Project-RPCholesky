@@ -17,7 +17,8 @@ approximation of a kernel matrix, following
 | RPCholesky | Sample a column with probability proportional to the residual diagonal |
 
 All three are run by the same pivoted partial Cholesky routine; only the pivot
-rule changes. Accuracy is measured by the relative trace error
+rule changes. Every file is commented line by line, explaining both what the
+code does and why. Accuracy is measured by the relative trace error
 tr(A − Â) / tr(A).
 
 ## Setup
@@ -36,7 +37,7 @@ On Windows, use `py` in place of `python` in every command below
 | File | What it does |
 |---|---|
 | `RPCholesky.py` | The algorithm (`pivoted_cholesky`), the three pivot rules, and `relative_trace_error`. Running it directly checks the output against the Nyström formula A(:,S) A(S,S)⁺ A(S,:). |
-| `smile_spiral.py` | Builds the Smile and Spiral datasets, the Gaussian kernel columns, and the error-vs-k experiment. |
+| `smile_spiral.py` | Builds the Smile and Spiral datasets, the Gaussian kernel columns, the error-vs-k experiment, and the plotting function shared by all error plots. |
 | `comparisons.py` | Plots the pivots each method chooses on Smile and Spiral. |
 | `real_data.py` | Runs the three methods on Letter, MagicTelescope and MNIST. |
 
@@ -59,7 +60,8 @@ Options for `real_data.py`:
 - `--no-optimal` skips the exact eigenvalue computation (about 2 minutes per
   dataset), which drops the "Optimal" column.
 - `--smoke` runs a 3-second offline test on scikit-learn's small digits
-  dataset. It does not overwrite the saved results.
+  dataset. It only prints a table and saves nothing, so it never touches the
+  saved results.
 
 The first full run downloads the three datasets from OpenML and caches them
 (by default in `~/scikit_learn_data`).
